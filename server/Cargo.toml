@@ -4,10 +4,13 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-axum = "0.8.9"
+axum = { version = "0.8.9", features = ["tracing"] }
 tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 tracing = "0.1.45"
 tracing-subscriber = "0.3.24"
 serde = "1.0.230"
-serde_json = "1.0.157"
 serde_derive = "1.0.230"
+tower-http = { version = "0.7.1", features = ["tracing", "trace", "cors"] }
+
+[profile.dev]
+debug = 2

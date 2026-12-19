@@ -2,9 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/browser-ext/browser-ext.iml" filepath="$PROJECT_DIR$/browser-ext/browser-ext.iml" />
-      <module fileurl="file://$PROJECT_DIR$/discord-ext/discord-ext.iml" filepath="$PROJECT_DIR$/discord-ext/discord-ext.iml" />
-      <module fileurl="file://$PROJECT_DIR$/listen-now.iml" filepath="$PROJECT_DIR$/listen-now.iml" />
+      <module fileurl="file://$PROJECT_DIR$/discord-ext/Discord Extension.iml" filepath="$PROJECT_DIR$/discord-ext/Discord Extension.iml" />
+      <module fileurl="file://$PROJECT_DIR$/server/server.iml" filepath="$PROJECT_DIR$/server/server.iml" />
     </modules>
   </component>
 </project>
