@@ -35,6 +35,7 @@ pub async fn ws_compat(
             let player_state: PlayerState = ws_response.into();
             *rw_lock = player_state;
             rw_lock.playing = true;
+            rw_lock.dirty = true;
         }
         Event::Loved => {
             tracing::info!("User liked track <3")
