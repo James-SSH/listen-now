@@ -8,8 +8,6 @@ use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::sync::Arc;
 use tokio::sync::Mutex;
 use tower_http::cors::CorsLayer;
-use tracing::log::Level;
-use tracing_subscriber::util::SubscriberInitExt;
 
 mod middle;
 mod server_fn;
@@ -24,6 +22,7 @@ pub struct PlayerState {
     title: String,
     artist: String,
     album: String,
+    song_location: String,
     album_art: String,
     timecode_total_duration: u16,
     timecode_now: u16,

@@ -49,9 +49,11 @@ pub async fn ws_compat(
 #[serde(rename_all = "camelCase")]
 pub struct PlayerGet {
     // TODO: Determine how to reduce unnecessary allocations
+    source: String,
     artist: String,
     title: String,
     album: String,
+    song_url: String,
     album_art: String,
     total_duration: u16,
     is_playing: bool,
@@ -64,8 +66,10 @@ pub async fn get_player_state(
     let mut rw_lock = p_state.lock().await;
 
     let player_info = PlayerGet {
+        source: rw_lock.source.clone(),
         artist: rw_lock.artist.clone(),
         title: rw_lock.title.clone(),
+        song_url: rw_lock.song_location.clone(),
         album: rw_lock.album.clone(),
         album_art: rw_lock.album_art.clone(),
         total_duration: rw_lock.timecode_total_duration,

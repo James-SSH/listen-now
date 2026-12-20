@@ -25,8 +25,9 @@ impl Into<PlayerState> for WsCompat {
             source: self.data.song.metadata.label,
             title: self.data.song.parsed.track,
             artist: self.data.song.parsed.artist,
+            song_location: self.data.song.parsed.origin_url,
             album: self.data.song.processed.album,
-            album_art: self.data.song.metadata.track_art_url,
+            album_art: self.data.song.metadata.track_art_url.unwrap_or_else(|| self.data.song.parsed.track_art.unwrap_or_default()),
             timecode_total_duration: self.data.song.parsed.duration,
             timecode_now: self.data.song.parsed.current_time.unwrap_or_default(),
             playing: self.data.song.parsed.is_playing,
@@ -53,7 +54,7 @@ pub struct Song {
 #[serde(rename_all = "camelCase")]
 pub struct Meta {
     label: String,
-    track_art_url: String,
+    track_art_url: Option<String>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -64,6 +65,8 @@ pub struct TrackInfo {
     duration: u16,
     is_playing: bool,
     track: String,
+    track_art: Option<String>,
+    origin_url: String,
 }
 
 #[derive(Deserialize, Serialize)]
