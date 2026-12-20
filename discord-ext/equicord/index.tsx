@@ -5,6 +5,7 @@ import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
 
 let currentAlbum = "";
 let currentTrack = "";
+let ends;
 let activeActivity = false;
 
 const APP_ID = "1293867128937123";
@@ -34,7 +35,7 @@ async function setActivity(response: ServerResponse) {
         details: response.title,
         state: response.artist,
         status_display_type: ActivityStatusDisplayType.DETAILS,
-        timestamps: { start: Date.now() - ((response.currentTimecode || 0) * MILLISECOND), end: Date.now() + (response.totalDuration * MILLISECOND) },
+        timestamps: { start: Date.now() - ((response.currentTimecode || 0) * MILLISECOND), end: ends },
 
         assets: {
             large_url: response.songUrl,
@@ -92,6 +93,7 @@ export default definePlugin({
         if (serverResponse.album != currentAlbum || serverResponse.title != currentTrack) {
             currentAlbum = serverResponse.album;
             currentTrack = serverResponse.title;
+            ends = Date.now() + (serverResponse.totalDuration * MILLISECOND);
             setActivity(serverResponse);
             return;
         }
