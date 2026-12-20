@@ -28,7 +28,9 @@ pub async fn ws_compat(
         }
         Event::ResumedPlaying => {
             tracing::info!("Resumed");
-            rw_lock.playing = true
+            rw_lock.playing = true;
+            rw_lock.dirty = true;
+            rw_lock.timecode_now = ws_response.get_current_time()
         }
         Event::Scrobble => {
             tracing::info!("Scrobbling");

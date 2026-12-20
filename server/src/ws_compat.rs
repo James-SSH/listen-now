@@ -19,6 +19,12 @@ pub enum Event {
     Loved,
 }
 
+impl WsCompat {
+    pub fn get_current_time(&self) -> u16 {
+        self.data.song.parsed.current_time.unwrap_or_default()
+    }
+}
+
 impl Into<PlayerState> for WsCompat {
     fn into(self) -> PlayerState {
         PlayerState {
