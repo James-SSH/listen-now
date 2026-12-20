@@ -9,6 +9,7 @@ let activeActivity = false;
 
 const APP_ID = "1293867128937123";
 const LISTENING_UPDATE: number = 5000;
+const MILLISECOND: number = 1000;
 
 class ServerResponse {
     artist!: string;
@@ -33,7 +34,7 @@ async function setActivity(response: ServerResponse) {
         details: response.title,
         state: response.artist,
         status_display_type: ActivityStatusDisplayType.DETAILS,
-        timestamps: { start: Date.now() + (response.currentTimecode || 0) },
+        timestamps: { start: Date.now() - ((response.currentTimecode || 0) * MILLISECOND), end: Date.now() + (response.totalDuration * MILLISECOND) },
 
         assets: {
             large_url: response.songUrl,
